@@ -14,6 +14,5 @@ public class Member {
 	private Date modDate; 
 	private String searchType;
 	private String keyword;
-	 
 	private List<MemberAuth> authList; 
 }

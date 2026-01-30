@@ -31,6 +31,14 @@
 		'1'
 	</select>
 
+	<select id="list" resultMap="memberMap">
+		SELECT m.no, m.id, m.pw, m.name, m.regdate, m.moddate, a.auth
+		FROM mybatisMember m
+		LEFT OUTER JOIN mybatisMemberAuth a ON m.no = a.no
+		WHERE m.enabled = '1'
+		ORDER BY m.no DESC
+	</select>
+
 	<select id="search" resultType="Member">
 		SELECT * FROM mybatisMember
 		<where>
