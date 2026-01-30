@@ -1,5 +1,7 @@
 package com.zeus.controller;
 
+import java.util.List;
+
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -41,96 +43,90 @@ public class MemberController {
 		model.addAttribute("message", "%s 님 등록 실패.".formatted(member.getName()));
 		return "member/failed";
 	}
-/*
-	@GetMapping("/boardList") // 오타 수정
-	public String boardList(Model model) {
-		log.info("boardList");
+
+	@GetMapping("/memberList") // 오타 수정
+	public String memberList(Model model) {
+		log.info("memberList");
 		try {
-			List<Board> boardList = boardService.list();
-			model.addAttribute("boardList", boardList); // 이름 일치 시킴
+			List<Member> memberList = memberService.list();
+			model.addAttribute("memberList", memberList); // 이름 일치 시킴
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		return "board/boardList"; // 실제 파일명과 매칭
+		return "member/memberList"; // 실제 파일명과 매칭
 	}
 
-	@GetMapping("/detail") // 오타 수정
-	public String boardDetail(Board b, Model model) {
-		log.info("boardDetail board=" + b.toString());
+	@GetMapping("/detail")
+	public String memberDetail(Member member, Model model) {
+		log.info("Detail request for member: " + member.toString());
 		try {
-			Board board = boardService.read(b);
-			if (board == null) {
-				model.addAttribute("message", "%d 님의 상세정보가 없습니다.".formatted(board.getNo()));
-				return "board/failed";
+			Member m = memberService.read(member);
+			if (m == null) {
+				model.addAttribute("message", "%d 님의 상세정보가 없습니다.".formatted(member.getNo()));
+				return "member/failed";
 			}
-			model.addAttribute("board", board); // 이름 일치 시킴
+			model.addAttribute("member", m);
 		} catch (Exception e) {
+			log.error("Error fetching member detail: ", e);
+			model.addAttribute("message", "데이터를 가져오는 중 오류가 발생했습니다.");
+			return "member/failed";
 		}
-		return "board/detail"; // 실제 파일명과 매칭
-	}
-
-	@GetMapping("/delete")
-	public String boardDelete(Board board, Model model) {
-		log.info("boardDelete board=" + board.toString());
-		try {
-			int count = boardService.delete(board);
-
-			// count가 1 이상이면 데이터가 정상적으로 삭제된 것입니다.
-			if (count > 0) {
-				model.addAttribute("message", "%d번 게시글이 삭제되었습니다.".formatted(board.getNo()));
-				return "board/success";
-			}
-		} catch (Exception e) {
-			log.error("삭제 중 오류 발생", e);
-		}
-		model.addAttribute("message", "삭제 처리 중 시스템 오류가 발생했습니다.");
-		return "board/failed";
+		return "member/detail";
 	}
 
 	@GetMapping("/updateForm") // 오타 수정
-	public String boardUpdateForm(Board b, Model model) {
-		log.info("boardUpdateForm board=" + b.toString());
+	public String memberUpdateForm(Member m, Model model) {
+		log.info("UpdateForm =" + m.toString());
 		try {
-			Board board = boardService.read(b);
-			if (board == null) {
-				model.addAttribute("message", "%d 님의 정보가 없습니다.".formatted(board.getNo()));
-				return "board/failed";
+			Member member = memberService.read(m);
+			if (member == null) {
+				model.addAttribute("message", "%d 님의 정보가 없습니다.".formatted(member.getNo()));
+				return "member/failed";
 			}
-			model.addAttribute("board", board);
+			model.addAttribute("member", member);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		return "board/updateForm"; // 실제 파일명과 매칭
+		return "member/updateForm"; // 실제 파일명과 매칭
 	}
 
 	@PostMapping("/update")
-	public String boardUpdate(Board b, Model model) {
-		log.info("boardUpdate board=" + b.toString());
+	public String memberUpdate(Member m, Model model) {
+		log.info("Update member=" + m.toString());
 		try {
-			int count = boardService.update(b);
+			int count = memberService.update(m);
 
 			// count가 1이면 성공, 0이면 수정된 행이 없으므로 실패입니다.
 			if (count > 0) {
-				model.addAttribute("message", "%s님의 게시글이 성공적으로 수정되었습니다.".formatted(b.getWriter()));
-				return "board/success";
+				model.addAttribute("message", "%s님의 회원수정성공".formatted(m.getName()));
+				return "member/success";
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		model.addAttribute("message", "시스템 오류가 발생했습니다.");
-		return "board/failed";
+		model.addAttribute("message", "%s님의 회원수정실패".formatted(m.getName()));
+		return "member/failed";
 	}
 
-	@GetMapping("/search") // 오타 수정
-	public String boardSearch(Board board, Model model) {
-		log.info("boardSearch board" + board.toString());
-		try {
-			List<Board> boardList = boardService.search(board);
-			model.addAttribute("boardList", boardList); // 이름 일치 시킴
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		return "board/boardList"; // 실제 파일명과 매칭
-	}
-*/
+	/*
+	 * @GetMapping("/delete") public String boardDelete(Board board, Model model) {
+	 * log.info("boardDelete board=" + board.toString()); try { int count =
+	 * boardService.delete(board);
+	 * 
+	 * // count가 1 이상이면 데이터가 정상적으로 삭제된 것입니다. if (count > 0) {
+	 * model.addAttribute("message", "%d번 게시글이 삭제되었습니다.".formatted(board.getNo()));
+	 * return "board/success"; } } catch (Exception e) { log.error("삭제 중 오류 발생", e);
+	 * } model.addAttribute("message", "삭제 처리 중 시스템 오류가 발생했습니다."); return
+	 * "board/failed"; }
+	 * 
+	 * 
+	 * 
+	 * 
+	 * 
+	 * @GetMapping("/search") // 오타 수정 public String boardSearch(Board board, Model
+	 * model) { log.info("boardSearch board" + board.toString()); try { List<Board>
+	 * boardList = boardService.search(board); model.addAttribute("boardList",
+	 * boardList); // 이름 일치 시킴 } catch (Exception e) { e.printStackTrace(); } return
+	 * "board/boardList"; // 실제 파일명과 매칭 }
+	 */
 }

@@ -82,13 +82,7 @@ body {
 							class="form-control form-control-lg" id="name" name="name"
 							placeholder="이름을 입력해 주세요" required>
 					</div>
-
-					<div class="mb-4">
-						<label for="coin" class="form-label">코인</label> <input type="coin"
-							class="form-control form-control-lg" id="coin" name="coin"
-							placeholder="숫자만 입력해 주세요" required>
-					</div>
-
+				
 					<hr class="my-4">
 
 					<div class="d-flex justify-content-end gap-2">

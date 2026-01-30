@@ -1,5 +1,6 @@
 package com.zeus.service;
 
+import java.util.Iterator;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,10 +13,10 @@ import com.zeus.mapper.MemberMapper;
 
 @Service
 public class MemberServiceImpl implements MemberService {
-	
+
 	@Autowired
-	private MemberMapper mapper; 
-	
+	private MemberMapper mapper;
+
 	@Override
 	@Transactional
 	public int register(Member member) throws Exception {
@@ -31,22 +32,32 @@ public class MemberServiceImpl implements MemberService {
 
 	@Override
 	public List<Member> list() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		return mapper.list();
 	}
 
 	@Override
-	@Transactional
 	public Member read(Member member) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		return mapper.read(member);
 	}
 
 	@Override
 	@Transactional
 	public int update(Member member) throws Exception {
-		// TODO Auto-generated method stub
-		return 0;
+		int count = mapper.update(member);
+		if (count > 0) {
+			mapper.deleteAuth(member);
+			List<MemberAuth> authList = member.getAuthList();
+			for (int i = 0; i < authList.size(); i++) {
+				MemberAuth memberAuth = authList.get(i);
+				String auth = memberAuth.getAuth();
+				if (auth == null || auth.trim().length() == 0) {
+					continue;
+				}
+				memberAuth.setNo(member.getNo());
+				mapper.createAuth(memberAuth);
+			}
+		}
+		return count;
 	}
 
 	@Override
