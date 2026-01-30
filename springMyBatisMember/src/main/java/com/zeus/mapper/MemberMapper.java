@@ -18,4 +18,5 @@ public interface MemberMapper {
 	// 회원삭제
 	public int delete(Member member) throws Exception;
 	public int deleteAuth(Member member) throws Exception;
+	public List<Member> search(Member member);
 }

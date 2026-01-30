@@ -108,25 +108,40 @@ public class MemberController {
 		return "member/failed";
 	}
 
-	/*
-	 * @GetMapping("/delete") public String boardDelete(Board board, Model model) {
-	 * log.info("boardDelete board=" + board.toString()); try { int count =
-	 * boardService.delete(board);
-	 * 
-	 * // count가 1 이상이면 데이터가 정상적으로 삭제된 것입니다. if (count > 0) {
-	 * model.addAttribute("message", "%d번 게시글이 삭제되었습니다.".formatted(board.getNo()));
-	 * return "board/success"; } } catch (Exception e) { log.error("삭제 중 오류 발생", e);
-	 * } model.addAttribute("message", "삭제 처리 중 시스템 오류가 발생했습니다."); return
-	 * "board/failed"; }
-	 * 
-	 * 
-	 * 
-	 * 
-	 * 
-	 * @GetMapping("/search") // 오타 수정 public String boardSearch(Board board, Model
-	 * model) { log.info("boardSearch board" + board.toString()); try { List<Board>
-	 * boardList = boardService.search(board); model.addAttribute("boardList",
-	 * boardList); // 이름 일치 시킴 } catch (Exception e) { e.printStackTrace(); } return
-	 * "board/boardList"; // 실제 파일명과 매칭 }
-	 */
+	@GetMapping("/delete")
+	public String memberDelete(Member member, Model model) {
+		log.info("memberDelete member=" + member.toString());
+
+		try {
+			int count = memberService.delete(member);
+			if (count > 0) {
+				model.addAttribute("message", "%s님의 회원탈퇴".formatted(member.getName()));
+				return "member/success";
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		model.addAttribute("message", "%s님의 회원탈퇴실패".formatted(member.getName()));
+		return "member/failed";
+	}
+
+	@GetMapping("/search")
+	public String boardSearch(Member member, Model model) {
+	    // 1. 객체 참조 수정: 클래스명(Member)이 아니라 파라미터 변수명(member)을 써야 합니다.
+	    log.info("boardSearch member: " + member.toString());
+	    
+	    try {
+	        // 2. 서비스 호출 및 결과 저장
+	        List<Member> memberList = memberService.search(member);
+	        
+	        // 3. 모델에 결과 담기
+	        model.addAttribute("memberList", memberList);
+	    } catch (Exception e) {
+	        log.error("검색 중 오류 발생: " + e.getMessage());
+	        e.printStackTrace();
+	    }
+	    
+	    // 4. 이동할 JSP 경로 (이미 스타일을 입힌 리스트 페이지로 반환)
+	    return "member/memberList"; 
+	}
 }

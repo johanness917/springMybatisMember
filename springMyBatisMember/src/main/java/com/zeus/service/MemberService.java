@@ -11,9 +11,14 @@ public interface MemberService {
 
 	// 회원리스트, 회원정보, 회원수정, 회원삭제, 권한삭제
 	public List<Member> list() throws Exception;
+
 	public Member read(Member member) throws Exception;
+
 	public int update(Member member) throws Exception;
 
 	// 회원삭제=> 비지니스모델 (회원테이블삭제, 회원권한테이블삭제)
 	public int delete(Member member) throws Exception;
+
+	public List<Member> search(Member member) throws Exception;
+
 }
